@@ -57,6 +57,11 @@ sanity-check the labels and set the floor fine-tuning needs to beat. Then the fu
 multi-seed. Then the write-up: fine-tuned vs. frozen-embedding baseline, with published FLIP leaderboard numbers
 cited as context only, never as a controlled comparison.
 
+`src/model.py` implements both adaptation modes on a shared ESM2 backbone (via Hugging Face `transformers`), with
+tests in `tests/test_model.py` (`python -m pytest tests/`) that specifically check the claim the whole comparison
+depends on: full fine-tune moves every backbone parameter, frozen-probe mode produces exactly zero gradient into
+the backbone. No training has run yet.
+
 ## Related work
 
 - [ESM2](https://github.com/facebookresearch/esm) (Meta) — the protein language model being fine-tuned
