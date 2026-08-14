@@ -60,7 +60,14 @@ cited as context only, never as a controlled comparison.
 `src/model.py` implements both adaptation modes on a shared ESM2 backbone (via Hugging Face `transformers`), with
 tests in `tests/test_model.py` (`python -m pytest tests/`) that specifically check the claim the whole comparison
 depends on: full fine-tune moves every backbone parameter, frozen-probe mode produces exactly zero gradient into
-the backbone. No training has run yet.
+the backbone.
+
+`src/data.py` and `src/train.py` implement the full pipeline against the live FLIP GB1 dataset on the Hugging Face
+hub, evaluated with Spearman correlation (the metric FLIP itself uses, not MSE, which is training loss only). A
+500-example, 1-epoch smoke run in frozen-probe mode finished with `test_rho: 0.093` (51,521 trainable parameters
+out of 7.56M total) — a small positive signal from a tiny probe on a handful of examples, not a real result. The
+real question this project answers needs the full dataset, multiple seeds, and both modes run on rented GPU, not a
+laptop CPU smoke test.
 
 ## Related work
 

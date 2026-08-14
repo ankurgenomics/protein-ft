@@ -1,8 +1,11 @@
-# Target: Python 3.11+, CUDA-enabled PyTorch (Colab/Kaggle/RunPod GPU).
-# Versions are not yet pinned to a tested environment — no training has run yet.
+# Target: Python 3.11+, CUDA-enabled PyTorch (Colab/Kaggle/RunPod GPU) for real
+# training. Verified working CPU-only for tests and small smoke runs on
+# Python 3.14 / torch 2.13 as of this commit.
 
 torch>=2.4
 transformers>=4.44
+datasets>=3.0
+scipy>=1.11
 scikit-learn>=1.4
 pandas>=2.2
 numpy>=1.26
